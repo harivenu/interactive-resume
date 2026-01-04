@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hari Venu | Senior Drupal Technical Architect - Interactive Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Chart Container Styling Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            max-height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7; 
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navigation / Header -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-sky-400">HARI VENU</h1>
+                <p class="text-xs text-slate-400 uppercase tracking-widest">Senior Drupal Technical Architect</p>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#overview" class="hover:text-sky-400 transition-colors">Overview</a>
+                <a href="#expertise" class="hover:text-sky-400 transition-colors">Expertise</a>
+                <a href="#experience" class="hover:text-sky-400 transition-colors">Experience</a>
+                <a href="#community" class="hover:text-sky-400 transition-colors">Community</a>
+            </nav>
+            <a href="mailto:harivenu.v1992@gmail.com" class="bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold py-2 px-4 rounded shadow transition-colors">
+                Hire Me
+            </a>
+        </div>
+    </header>
+
+    <!-- Section 1: Hero / Overview -->
+    <section id="overview" class="py-12 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-sky-600 uppercase bg-sky-100 rounded-full">
+                        Based in Kerala, India
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+                        Architecting Secure <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-600">Global Digital Solutions</span>.
+                    </h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        With over <strong>10 years of experience</strong>, I specialize in high-performance Drupal backend development for organizations like <strong>UNICEF</strong> and government sectors. I bridge the gap between complex business requirements and robust, scalable technical architecture.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="block text-3xl font-bold text-sky-600">10+</span>
+                            <span class="text-xs text-slate-500 uppercase font-bold">Years Exp.</span>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="block text-3xl font-bold text-sky-600">100+</span>
+                            <span class="text-xs text-slate-500 uppercase font-bold">Drupal Credits</span>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="block text-3xl font-bold text-sky-600">D10</span>
+                            <span class="text-xs text-slate-500 uppercase font-bold">Core Expert</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-6 shadow-inner border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-700 mb-2 text-center">Technology Ecosystem</h3>
+                    <p class="text-sm text-slate-500 text-center mb-6">Breakdown of primary tools used in architecture</p>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="techStackChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Expertise Radar -->
+    <section id="expertise" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Core Competencies</h2>
+                <p class="text-slate-600">
+                    A balanced mix of hardcore backend engineering, modern DevOps practices, and architectural leadership.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-xl shadow-md p-4 border border-slate-200 order-2 lg:order-1">
+                    <div class="chart-container">
+                        <canvas id="skillsRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-6 order-1 lg:order-2">
+                    <div class="card bg-white p-6 rounded-lg border-l-4 border-sky-500 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 flex items-center">
+                            <span class="mr-2 text-sky-500 text-2xl">&#9733;</span> Drupal Mastery
+                        </h3>
+                        <p class="text-slate-600">
+                            Expert in <strong>Drupal 8/9/10</strong>, custom module development, complex data modeling, and migrations (D7 to D10).
+                        </p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg border-l-4 border-indigo-500 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 flex items-center">
+                            <span class="mr-2 text-indigo-500 text-2xl">&#9881;</span> DevOps & Cloud
+                        </h3>
+                        <p class="text-slate-600">
+                            Advanced proficiency in <strong>Docker</strong>, <strong>Vagrant</strong>, and CI/CD pipelines (Atlassian Bamboo). Hosting expertise in <strong>AWS (Blue/Green)</strong> and Azure App Services.
+                        </p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg border-l-4 border-amber-500 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 flex items-center">
+                            <span class="mr-2 text-amber-500 text-2xl">&#128640;</span> Modern Stack
+                        </h3>
+                        <p class="text-slate-600">
+                            Decoupled architectures using <strong>ReactJS</strong>, Mobile API development, Apache Solr search integration, and high-performance Nginx setups.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Professional Journey -->
+    <section id="experience" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Professional Experience</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    A timeline of delivering critical solutions for international clients.
+                </p>
+            </div>
+
+            <div class="mb-12">
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-inner">
+                    <h3 class="text-sm font-bold uppercase text-slate-400 mb-4">Tenure & Progression (Years)</h3>
+                    <div class="chart-container" style="height: 350px;">
+                        <canvas id="experienceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- UNICEF -->
+                <div class="card bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl border border-blue-100 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-sky-700">UNICEF</h3>
+                            <p class="text-sm font-semibold text-slate-500 uppercase">Drupal Tech Architect (Contract)</p>
+                        </div>
+                        <span class="bg-sky-600 text-white text-xs font-bold px-2 py-1 rounded">Ongoing</span>
+                    </div>
+                    <p class="text-slate-700 mb-4 italic text-xs uppercase tracking-tight">1 Year 5 Months</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start"><span class="text-sky-500 mr-2">&#10003;</span> Maintaining the <strong>help.unicef.org</strong> platform globally.</li>
+                        <li class="flex items-start"><span class="text-sky-500 mr-2">&#10003;</span> Ensuring high availability, performance, and rigorous security.</li>
+                        <li class="flex items-start"><span class="text-sky-500 mr-2">&#10003;</span> Strategic technical leadership for complex backend integrations.</li>
+                    </ul>
+                </div>
+
+                <!-- QED42 -->
+                <div class="card bg-gradient-to-br from-indigo-50 to-white p-8 rounded-xl border border-indigo-100 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-indigo-700">QED42</h3>
+                            <p class="text-sm font-semibold text-slate-500 uppercase">Senior Backend Drupal Developer</p>
+                        </div>
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded">Ongoing</span>
+                    </div>
+                    <p class="text-slate-700 mb-4 italic text-xs uppercase tracking-tight">3 Years</p>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start"><span class="text-indigo-500 mr-2">&#10003;</span> Architecture and Technical Leadership for enterprise clients.</li>
+                        <li class="flex items-start"><span class="text-indigo-500 mr-2">&#10003;</span> Custom module development and Data Modelling.</li>
+                        <li class="flex items-start"><span class="text-indigo-500 mr-2">&#10003;</span> Mentoring, code reviews, and performance optimization.</li>
+                    </ul>
+                </div>
+
+                <!-- Applab Qatar -->
+                <div class="card bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Applab Qatar</h3>
+                            <p class="text-sm font-semibold text-slate-500 uppercase">Senior Drupal Developer</p>
+                        </div>
+                        <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-1 rounded">1 Year 4 Months</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Researched/implemented <strong>Azure App Service</strong> hosting.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Managed on-premises hosting for high-security gov projects.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Created a Drupal distribution for rapid site development.</li>
+                    </ul>
+                </div>
+
+                <!-- Elevate India -->
+                <div class="card bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Elevate India</h3>
+                            <p class="text-sm font-semibold text-slate-500 uppercase">Drupal Developer</p>
+                        </div>
+                        <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-1 rounded">1 Year 10 Months</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Developed a learning platform with <strong>Moodle LMS</strong> from scratch.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Maintained the <strong>G+T Law</strong> main website on <strong>AWS</strong>.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Managed AWS Blue/Green deployment strategies.</li>
+                    </ul>
+                </div>
+
+                <!-- ]init[ India -->
+                <div class="card bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">]init[ India</h3>
+                            <p class="text-sm font-semibold text-slate-500 uppercase">Professional Drupal Developer</p>
+                        </div>
+                        <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-1 rounded">3 Years 1 Month</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Led D7 to D8 upgrade projects and custom module dev.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Hosted sites via CI/CD using <strong>Atlassian Bamboo</strong>.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Managed server setup for Dev/Stage/Prod in <strong>CentOS</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Zyxware -->
+                <div class="card bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Zyxware Technologies</h3>
+                            <p class="text-sm font-semibold text-slate-500 uppercase">Junior Drupal Developer</p>
+                        </div>
+                        <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-1 rounded">1 Year 3 Months</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Mastered Drupal 8 fundamentals and maintenance.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Analyzed client needs and translated them into code.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Initiated Drupal community contributions.</li>
+                    </ul>
+                </div>
+
+                <!-- Technowand -->
+                <div class="card bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Technowand</h3>
+                            <p class="text-sm font-semibold text-slate-500 uppercase">Programmer</p>
+                        </div>
+                        <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-1 rounded">1 Year 1 Month</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Created custom admin interfaces and CMS management logic.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">&#10003;</span> Site building with Codeigniter MVC.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Community & Open Source -->
+    <section id="community" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-6">Open Source at Heart</h2>
+                    <p class="text-slate-300 mb-8 text-lg leading-relaxed">
+                        Active on Drupal.org since 2016 with over 100 issue credits. I maintain tools like the <strong>Docker LAMP stack</strong> to streamline local dev environments.
+                    </p>
+                    <div class="flex flex-col space-y-4">
+                        <a href="https://www.drupal.org/u/harivenuv" target="_blank" class="flex items-center p-4 bg-slate-800 rounded-lg hover:bg-slate-700 transition card border border-slate-700">
+                            <span class="text-3xl mr-4 text-sky-400">&#9873;</span>
+                            <div>
+                                <h3 class="font-bold text-white">Drupal.org Profile</h3>
+                                <p class="text-sm text-slate-400">100+ Issue Credits & 8+ Years Membership</p>
+                            </div>
+                        </a>
+                        <a href="https://github.com/harivenu/docker-drupal-lamp" target="_blank" class="flex items-center p-4 bg-slate-800 rounded-lg hover:bg-slate-700 transition card border border-slate-700">
+                            <span class="text-3xl mr-4 text-white">&#128051;</span>
+                            <div>
+                                <h3 class="font-bold text-white">Docker LAMP Stack</h3>
+                                <p class="text-sm text-slate-400">Maintainer of popular dev environment tool</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-xl p-8 border border-slate-700 shadow-2xl">
+                     <h3 class="text-center font-bold text-sky-400 mb-6 uppercase tracking-widest text-sm">Contribution Breakdown</h3>
+                     <div class="chart-container" style="height: 300px;">
+                         <canvas id="communityChart"></canvas>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-800 text-center text-slate-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-white mb-8">Ready to Architect Your Next Solution?</h2>
+            <div class="flex flex-wrap justify-center gap-6 mb-8">
+                <a href="mailto:harivenu.v1992@gmail.com" class="hover:text-sky-400 transition">harivenu.v1992@gmail.com</a>
+                <a href="https://www.linkedin.com/in/hari-venu-8474b2112" class="hover:text-sky-400 transition">LinkedIn</a>
+                <a href="https://www.harivenu.com" class="hover:text-sky-400 transition">harivenu.com</a>
+            </div>
+            <p class="text-sm">&copy; 2026 Hari Venu</p>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabels(labels, maxChars = 16) {
+            return labels.map(label => {
+                if (label.length <= maxChars) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + ' ' + words[i]).length <= maxChars) {
+                        currentLine += ' ' + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            });
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                },
+                label: function(context) {
+                    let label = context.dataset.label || '';
+                    if (label) {
+                        label += ': ';
+                    }
+                    if (context.parsed.x !== undefined) {
+                        label += context.parsed.x + ' years';
+                    }
+                    return label;
+                }
+            }
+        };
+
+        const ctxTech = document.getElementById('techStackChart').getContext('2d');
+        new Chart(ctxTech, {
+            type: 'doughnut',
+            data: {
+                labels: wrapLabels(['Drupal 8/9/10', 'PHP Backend', 'ReactJS/Frontend', 'Docker/DevOps', 'Cloud Hosting']),
+                datasets: [{
+                    data: [40, 20, 15, 15, 10],
+                    backgroundColor: ['#0ea5e9', '#3b82f6', '#f59e0b', '#6366f1', '#10b981'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 12, font: { size: 10 } } },
+                    tooltip: commonTooltipConfig
+                },
+                cutout: '70%'
+            }
+        });
+
+        const ctxRadar = document.getElementById('skillsRadarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: wrapLabels(['Drupal Backend', 'Architecture', 'DevOps & CI/CD', 'Security', 'ReactJS', 'Leadership']),
+                datasets: [{
+                    label: 'Proficiency',
+                    data: [98, 95, 90, 92, 75, 85],
+                    backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                    borderColor: '#0ea5e9',
+                    pointBackgroundColor: '#0f172a'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        ticks: { display: false },
+                        pointLabels: { font: { weight: 'bold' } }
+                    }
+                },
+                plugins: { tooltip: commonTooltipConfig, legend: { display: false } }
+            }
+        });
+
+        const ctxExp = document.getElementById('experienceChart').getContext('2d');
+        new Chart(ctxExp, {
+            type: 'bar',
+            data: {
+                labels: wrapLabels(['UNICEF', 'QED42', 'Applab Qatar', 'Elevate India', ']init[ India', 'Zyxware', 'Technowand']),
+                datasets: [{
+                    label: 'Tenure (Years)',
+                    data: [1.42, 3, 1.33, 1.83, 3.08, 1.25, 1.08],
+                    backgroundColor: ['#0ea5e9', '#3b82f6', '#6366f1', '#8b5cf6', '#a855f7', '#d946ef', '#ec4899'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false }, ticks: { display: false } },
+                    y: { grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+                },
+                plugins: { legend: { display: false }, tooltip: commonTooltipConfig }
+            }
+        });
+
+        const ctxComm = document.getElementById('communityChart').getContext('2d');
+        new Chart(ctxComm, {
+            type: 'pie',
+            data: {
+                labels: wrapLabels(['Issue Fixes', 'Tool Maintainer', 'Mentoring', 'Docs']),
+                datasets: [{
+                    data: [60, 20, 15, 5],
+                    backgroundColor: ['#f59e0b', '#10b981', '#0ea5e9', '#64748b'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' }, tooltip: commonTooltipConfig }
+            }
+        });
+    </script>
+</body>
+</html>
